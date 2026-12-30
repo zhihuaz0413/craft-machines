@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机关手工 Cardboard machines</title>
+<meta name="description" content="Three moving machines to make from cardboard, with 3D models, printable templates and step-by-step instructions.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="home">
+<header class="top" style="--field:#cfe2da"><nav aria-label="Pages"><a href="./" aria-label="Home" lang="zh">机关手工</a><a href="bird.html">Bird</a><a href="lockbox.html">Lock box</a><a href="well.html">Well lever</a></nav></header>
+<main>
+<section class="hero">
+  <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1215" cy="170" r="104" fill="#d3402b"/>
+    <path d="M0 420C120 350 210 400 330 330S520 400 640 350 860 300 980 370 1240 290 1440 380V700H0Z" fill="#a9c3bd"/>
+    <path d="M0 520C160 450 260 520 420 460S700 520 860 470 1180 520 1440 450V700H0Z" fill="#5f8f8f"/>
+    <path d="M0 610C200 560 420 610 640 580S1100 600 1440 560V700H0Z" fill="#2f5d66"/>
+  </svg>
+  <div class="in">
+    <div class="words">
+      <h1>Three machines to make from a cardboard box</h1>
+      <p>Turn a crank, find a secret coin, or draw water from a well. Try each one in 3D, then print the templates and build it.</p>
+      <a class="button red" href="bird.html">Start with the bird</a>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="3D model of a cardboard bird that rises and falls as its crank turns. Drag sideways to turn it."><img src="img/bird.webp" alt="" width="900" height="760"></div>
+  </div>
+</section>
+<section class="make band bird"><div>
+  <img src="img/bird.webp" width="900" height="760" alt="The finished crank-powered bird, made of colored cardboard" loading="lazy">
+  <div class="words"><span class="han" lang="zh">木鸢</span><h2>Crank-powered bird</h2><p>The philosopher Mozi 墨子 is said to have spent three years on a wooden bird that flew for one day. This one takes a cardboard box, two skewers and a straw, and flies whenever you turn the crank.</p><ul class="facts"><li>Mechanism: cam 凸轮</li><li>Rises 30 mm</li></ul><a class="button" href="bird.html">Make the crank-powered bird</a></div>
+</div></section>
+<section class="make band lockbox"><div>
+  <img src="img/lockbox.webp" width="900" height="760" alt="The finished secret-lock box, made of colored cardboard" loading="lazy">
+  <div class="words"><span class="han" lang="zh">机关盒</span><h2>Secret-lock box</h2><p>The lid won’t lift until you find the coin that slides. Behind it, a bamboo pin moves along an L-shaped slot to the way out. Tape makes the hinge.</p><ul class="facts"><li>Mechanism: hidden sliding pin</li><li>Holds small treasures</li></ul><a class="button" href="lockbox.html">Make the secret-lock box</a></div>
+</div></section>
+<section class="make band well"><div>
+  <img src="img/well.webp" width="900" height="760" alt="The finished well lever, made of colored cardboard" loading="lazy">
+  <div class="words"><span class="han" lang="zh">桔槔</span><h2>Well lever</h2><p>Zhuangzi 庄子 describes this machine as heavy at the back and light at the front. A lump of clay does the lifting, a bottle cap is the bucket, and the water is real.</p><ul class="facts"><li>Mechanism: lever and counterweight</li><li>Lifts about 8 ml</li></ul><a class="button" href="well.html">Make the well lever</a></div>
+</div></section>
+<section class="shared band"><div>
+  <h2>One delivery box, bamboo skewers and glue will get you through most of it</h2>
+  <p>Each page lists what to buy, the lengths to cut and full-size templates for A4 or US Letter paper. You glue the templates to 3 mm cardboard and cut along the lines. Knives and snipped skewers are sharp, so children need an adult for the cutting.</p>
+</div></section>
+</main>
+<footer><div class="band"><div><p>The sizes come from computer models that were tested in simulation. They haven’t been checked against a real cardboard build yet, so try each fit before you glue it.</p></div></div></footer>
+<script type="module">
+import { Viewer, calm, whileVisible } from './js/viewer.js';
+import { LOOPS } from './js/motion.js';
+import bird from './js/crafts/bird.js';
+const stage = document.querySelector('#stage');
+try {
+  const v = new Viewer(stage, bird);
+  document.body.classList.add('live');
+  let t = 0;
+  whileVisible(stage, (dt) => { if (!calm.matches) { t = (t + dt) % LOOPS.bird.length; v.setPose(LOOPS.bird.at(t)); } });
+} catch { /* No WebGL: the picture stays */ }
+</script>
+</body>
+</html>
