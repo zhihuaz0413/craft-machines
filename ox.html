@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walking ox cart 木牛流马</title>
+<meta name="description" content="Build a cardboard ox that walks when you push it. 3D model, templates and 12 steps.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="ox" data-craft="ox">
+<header class="top"><nav aria-label="Pages"><a href="./" aria-label="Home" lang="zh">机关手工</a><a href="bird.html">Bird</a><a href="lockbox.html">Lock box</a><a href="well.html">Well lever</a><a href="ox.html" aria-current=page>Walking ox</a></nav></header>
+<main>
+<section class="play band" style="padding-top:0">
+  <div>
+    <div class="words">
+      <span class="han" lang="zh">木牛流马</span>
+      <h1>Walking ox cart</h1>
+      <p>Push the cart along and the ox walks. A pin in each wheel carries a leg around, so the four hooves step in turn.</p>
+      <div class="controls">
+        <label for="walk">Push the ox along<input id="walk" type="range" min="-75" max="75" value="0"></label>
+        <p id="say" aria-live="off"></p>
+        <div><button id="play" type="button" aria-pressed="false">Play</button><button id="inside" class="quiet" type="button" aria-pressed="false">See inside</button></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="3D model of the walking ox cart. Drag sideways to turn it.">
+      <img src="img/ox.webp" alt="" width="900" height="760">
+      <div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">−</button></div>
+    </div>
+  </div>
+</section>
+<section class="need band">
+  <div>
+    <div><h2>What you need</h2><ul id="buy"></ul></div>
+    <aside>
+      <div class="print"><h3>Templates at full size</h3><p id="sheets"></p><a class="button red" href="templates.html?craft=ox">Print the templates</a></div>
+      <div><h3>Tools</h3><p id="tools"></p></div>
+      <div><h3>Lengths to cut</h3><ul id="lengths"></ul></div>
+    </aside>
+  </div>
+</section>
+<section class="ready band"><div><h2>Get the parts ready</h2><ol id="prepare"></ol></div></section>
+<section class="build band">
+  <div>
+    <h2>Put it together</h2>
+    <div class="two">
+      <div class="bench">
+        <div class="stage" id="bench" role="img" aria-label="3D view of the current step. Drag sideways to turn it."><div class="zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">−</button></div></div>
+        <div class="pager"><button id="prev" class="quiet" type="button">Back</button><span id="now" aria-live="polite"></span><button id="next" type="button">Next</button></div>
+      </div>
+      <ol id="steps"></ol>
+    </div>
+  </div>
+</section>
+<section class="care band"><div><h2>Before you hand it over</h2><p id="care" style="margin-top:14px"></p></div></section>
+</main>
+<footer><div class="band"><div><p>The sizes come from computer models that were tested in simulation. They haven’t been checked against a real cardboard build yet, so try each fit before you glue it.</p></div></div></footer>
+<noscript><p class="band">This page needs JavaScript for its steps and 3D model.</p></noscript>
+<script type="module" src="js/craft-page.js"></script>
+</body>
+</html>

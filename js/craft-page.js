@@ -25,6 +25,7 @@ $('#care').textContent = craft.care;
 
 /* Steps */
 const list = $('#steps');
+if (craft.before) list.before(make('p', { className: 'first' }, make('b', { textContent: `${craft.before[0]}. ` }), craft.before[1]));
 craft.steps.forEach((s, i) => {
   const button = make('button', { type: 'button', textContent: 'Show in 3D' });
   button.setAttribute('aria-label', `Show step ${i + 1} in 3D`);
@@ -49,7 +50,7 @@ function playground() {
   zoomers(stage.parentElement, tryIt);
   const loop = LOOPS[id], play = $('#play'), say = $('#say');
   const slider = (key) => $(`#${key}`);
-  let t = 0, playing = !calm.matches, moving = 1, release = 0;
+  let t = 0, playing = !calm.matches, moving = 1, release = 0, following = false, at = 0;
 
   const sync = () => {
     const p = tryIt.pose;
@@ -61,15 +62,22 @@ function playground() {
       slider('slide').disabled = !playing && p.open > 0.5;
       say.textContent = p.open > 0.5 ? 'Open. Close the lid before you slide the coin back.' : free ? 'Unlocked. The pin has reached the way out of the slot.' : 'Locked. The hidden pin is holding the lid.';
     }
+    if (id === 'ox') { slider('walk').value = p.x; say.textContent = `The ox has walked ${Math.round(p.x + 75)} mm.`; }
     if (id === 'well') {
       slider('tilt').value = 20 - p.tilt;
       say.textContent = p.full ? (p.tilt > 15 ? 'The stone has lifted the full bucket.' : 'The bucket is full. Let go of the beam.') : 'The bucket is empty. Press the beam down.';
     }
   };
+  const follow = () => {
+    if (!following) return;
+    const now = craft.inside.follow(tryIt.pose);
+    tryIt.shift(now - at); at = now;
+  };
   const setPlaying = (on) => { playing = on; play.textContent = on ? 'Pause' : 'Play'; play.setAttribute('aria-pressed', on); sync(); };
   play.onclick = () => { t = 0; if (id === 'bird') t = (((tryIt.pose.turn + 90) % 360 + 360) % 360) / 80; release = 0; setPlaying(!playing); };
 
-  const drag = (key, fn) => slider(key)?.addEventListener('input', (e) => { release = 0; const v = +e.target.value; playing && setPlaying(false); tryIt.setPose(fn(v)); sync(); });
+  const drag = (key, fn) => slider(key)?.addEventListener('input', (e) => { release = 0; const v = +e.target.value; playing && setPlaying(false); tryIt.setPose(fn(v)); follow(); sync(); });
+  drag('walk', (v) => ({ x: v }));
   drag('turn', (v) => ({ turn: v - 90 }));
   drag('slide', (v) => ({ slide: v, open: 0 }));
   drag('open', (v) => (tryIt.pose.slide > 13.5 ? { open: v } : { open: 0 }));
@@ -86,14 +94,17 @@ function playground() {
     const hidden = on ? craft.inside.hide ?? [] : [];
     tryIt.show(Object.keys(craft.uses).filter((u) => !hidden.includes(u)));
     tryIt.start = null;
-    tryIt.look(on ? craft.inside.view : craft.view);
+    const view = on ? craft.inside.view : craft.view;
+    at = craft.inside.follow?.(tryIt.pose) ?? 0;
+    following = on && !!craft.inside.follow;
+    tryIt.look(following ? { ...view, at: [view.at[0] + at, ...view.at.slice(1)] } : view);
     moving = calm.matches ? 1 : 0;
     if (calm.matches) tryIt.blend(1);
   };
 
   setPlaying(playing);
   whileVisible(stage, (dt) => {
-    if (playing) { t = (t + dt) % loop.length; tryIt.setPose(loop.at(t)); sync(); }
+    if (playing) { t = (t + dt) % loop.length; tryIt.setPose(loop.at(t)); follow(); sync(); }
     if (release) {
       const tilt = Math.min(20, tryIt.pose.tilt + dt * 20);
       tryIt.setPose({ tilt }); sync();
@@ -128,7 +139,7 @@ function builder() {
     build.wet = !!s.play && id === 'well';
     build.setPose({ ...craft.rest, ...s.pose });
     build.show(s.show === 'all' ? 'all' : [...s.show, ...s.add.flatMap(([ids]) => ids)]);
-    build.look(build.fit(s.from, s.add.length ? 1.15 : 1.02));
+    build.look(s.view ?? build.fit(s.from, s.add.length ? 1.15 : 1.02));
     t = 0;
     if (calm.matches) { build.blend(1); pull(1); build.place(); } else { pull(0); build.place(); }
   };

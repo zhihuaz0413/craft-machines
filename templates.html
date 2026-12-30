@@ -10,7 +10,7 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body class="templates">
-<header class="top"><nav aria-label="Pages"><a href="./" aria-label="Home" lang="zh">机关手工</a><a href="bird.html">Bird</a><a href="lockbox.html">Lock box</a><a href="well.html">Well lever</a></nav></header>
+<header class="top"><nav aria-label="Pages"><a href="./" aria-label="Home" lang="zh">机关手工</a><a href="bird.html">Bird</a><a href="lockbox.html">Lock box</a><a href="well.html">Well lever</a><a href="ox.html">Walking ox</a></nav></header>
 <main>
 <section class="sheets band">
   <div class="howto">
@@ -25,7 +25,7 @@
 <script type="module">
 import { sheetsFor, sheetSVG } from './js/templates.js';
 const asked = new URLSearchParams(location.search).get('craft');
-const id = ['bird', 'lockbox', 'well'].includes(asked) ? asked : 'bird';
+const id = ['bird', 'lockbox', 'well', 'ox'].includes(asked) ? asked : 'bird';
 const craft = (await import(`./js/crafts/${id}.js`)).default;
 document.body.classList.add(id);
 document.title = `${craft.title} templates`;

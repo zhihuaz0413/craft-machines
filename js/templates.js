@@ -16,7 +16,7 @@ export function sheetsFor(craft) {
     if (!part.outline && !part.flat || part.wood) continue;
     const flat = flatOf(part), [x0, y0, x1, y1] = bounds(flat.outline);
     const w = x1 - x0, h = y1 - y0;
-    for (let i = 1; i <= n; i++) pieces.push({ part, flat, x0, y0, w, h, label: n > 1 ? `${part.name} ${i} of ${n}` : part.name });
+    for (let i = 1; i <= n; i++) pieces.push({ part, flat, x0, y0, w, h, label: n > 1 && w >= 25 ? `${part.name} ${i} of ${n}` : part.name });
   }
   const sheets = [];
   for (const paper of [false, true]) {
@@ -58,10 +58,11 @@ export function sheetSVG(craft, sheet, i, total) {
     const ink = p.part.plain ? '#fff' : p.part.color;
     const dark = !p.part.plain && ['#a8322a', '#d3402b', '#234f6b', '#3f7f9d', '#c2452f'].includes(ink);
     const small = Math.min(p.w, p.h) < 45;
-    const tiny = p.w < 25, lx = p.x0 + p.w / 2;
-    let ly = p.y0 + (p.h > 60 ? 9 : p.h / 2);
+    const tiny = p.w < 25, spot = f.label, lx = spot ? spot[0] : p.x0 + p.w / 2;
+    let ly = spot ? spot[1] : p.y0 + (p.h > 60 ? 9 : p.h / 2);
     // Keep the name clear of a hole in the middle, and under a part too small to hold it
-    if (tiny) ly = p.y0 - 3.5;
+    if (spot) ly = spot[1] - 1;
+    else if (tiny) ly = p.y0 - 3.5;
     else if ((f.holes ?? []).some((h) => { const [a, b, c, d] = bounds(h); return Math.abs((a + c) / 2 - lx) < 20 && Math.abs((b + d) / 2 - ly) < 5; })) ly += p.h * 0.2;
     const size = small ? 2.6 : 3.6;
     return `<g transform="${put}"><path d="${d}" fill="${ink}" fill-rule="evenodd"/>

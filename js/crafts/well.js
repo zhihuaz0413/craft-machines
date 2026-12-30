@@ -33,7 +33,7 @@ export default {
       ],
       frames: { postA: frame([0, 6, 3]), postB: frame([0, -6, 3], [0, 0, 1], [-1, 0, 0]), well: frame([111, 0, 3]), pivot: frame([0, 0, 150], ...FRONT) } },
     post: { name: 'Post', plane: 'xz', from: -3, thick: 3, color: '#c2452f', outline: post, holes: RODS, decals: pictures, face: 'back',
-      extra: { outline: rect(52, 25, [0, 12.5]), thick: 3 },
+      extra: [{ outline: rect(52, 25, [0, 12.5]), thick: 3 }],
       flat: { outline: [[-26, 0], [26, 0], ...wall.filter(([x]) => x > 0), ...wall.filter(([x]) => x < 0)],
         holes: RODS.map((h) => h.map(up)), decals: pictures.map((d) => ({ ...d, outline: flipX(d.outline).map(up) })),
         folds: [[[-26, FOOT], [26, FOOT]], [[-26, FOOT + BEND], [26, FOOT + BEND]]] },

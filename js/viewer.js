@@ -80,7 +80,9 @@ function buildPart(p) {
     const from = p.from ?? 0, turn = PLANES[p.plane ?? 'xy'];
     const edge = p.paper || p.wood ? surface : new THREE.MeshStandardMaterial({ map: fluteTexture(), roughness: 1 });
     add(new THREE.ExtrudeGeometry(toShape(p), { depth: p.thick, bevelEnabled: false }).translate(0, 0, from).applyMatrix4(turn), [surface, edge]);
-    if (p.extra) add(new THREE.ExtrudeGeometry(toShape(p.extra), { depth: p.extra.thick, bevelEnabled: false }), [surface, edge]);
+    for (const e of p.extra ?? []) {
+      add(new THREE.ExtrudeGeometry(toShape(e), { depth: e.thick, bevelEnabled: false }).translate(0, 0, e.from ?? 0).applyMatrix4(PLANES[e.plane ?? 'xy']), [surface, edge]);
+    }
     const back = p.face === 'back';
     (p.decals ?? []).forEach((d, i) => {
       const ink = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 - i / 4, polygonOffsetUnits: -2 - i });
@@ -231,6 +233,17 @@ export class Viewer {
     c.at.lerpVectors(start.at, g.at, k);
     if (k >= 1) this.start = null;
     this.applyLook();
+  }
+
+  // Slide the view sideways, to keep up with something that moves
+  shift(dx) {
+    this.goal.at.x += dx;
+    if (this.start) return;
+    this.current.at.x += dx;
+    this.controls.target.x += dx;
+    this.camera.position.x += dx;
+    this.controls.update();
+    this.draw();
   }
 
   zoom(by) {

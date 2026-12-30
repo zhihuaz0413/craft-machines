@@ -19,4 +19,5 @@ export const LOOPS = {
       full: t > 3 && t < 8.6,
     }),
   },
+  ox: { length: 11, at: (t) => ({ x: t < 5.5 ? ramp(t, 0.6, 4.9, -75, 75) : ramp(t, 6.1, 10.4, 75, -75) }) },
 };
