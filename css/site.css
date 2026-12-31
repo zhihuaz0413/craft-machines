@@ -4,7 +4,7 @@
 :root{color-scheme:light;--ink:#14323a;--red:#b92f1b;--deep:#1f4a54;--paper:#fff;--field:#bcd5cd;
   --head:Besley,Georgia,XiaoWei,'Songti SC','Noto Serif SC',serif;--han:XiaoWei,'Songti SC','Noto Serif SC',serif;
   --text:Figtree,system-ui,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
-.bird{--field:#bcd5cd}.lockbox{--field:#ecbf55}.well{--field:#a5cfdb}.ox{--field:#c8d48f}
+.bird{--field:#bcd5cd}.lockbox{--field:#ecbf55}.well{--field:#a5cfdb}.ox{--field:#c8d48f}.paper{--field:#f1cfc0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
 h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
@@ -111,7 +111,36 @@ aside{display:grid;gap:30px}
 .sheet{background:#fff;width:100%;height:auto;font-family:var(--text);padding:3%;box-shadow:0 1px 5px #14323a40}
 .howto{display:grid;gap:14px;justify-items:start}
 
+/* Paper cuts */
+.paper .han{color:var(--red)}
+.make.paper img{-webkit-mask:none;mask:none;border-radius:10px}
+.pick{background:var(--field);padding-top:clamp(12px,2vw,28px)}
+.pick .intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,56px);align-items:center}
+.pick .han{font-size:clamp(60px,9vw,120px);line-height:1}
+.pick .intro>div{display:grid;gap:12px}
+#patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:clamp(22px,3vw,40px)}
+#patterns button{display:grid;gap:2px;justify-items:start;align-content:start;padding:0 0 12px;text-align:left;background:none;color:var(--ink);border-radius:10px}
+#patterns button[aria-pressed=true]{background:var(--red);color:#fff}
+#patterns span{padding-inline:14px;font-weight:400}#patterns b{padding:10px 14px 0;font:700 19px/1.25 var(--head)}
+.pane{width:100%;border-radius:10px;border:clamp(5px,.7vw,9px) solid #8a4a2c;background:linear-gradient(145deg,#eaf4f6,#c6dfe6)}
+.pane canvas{width:100%;aspect-ratio:1}
+#patterns [aria-pressed=true] .pane{border-color:var(--red)}
+.chosen>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(20px,5vw,72px);align-items:center}
+.chosen{scroll-margin-top:0}
+.chosen .words{display:grid;gap:16px;justify-items:start}
+.chosen .han{font-size:clamp(56px,7vw,96px);line-height:1}
+.chosen .pane{height:min(66svh,540px)}.chosen .pane canvas,.bench .stage canvas{width:100%;height:100%;aspect-ratio:auto;cursor:default}
+.chosen input[type=range]::-webkit-slider-runnable-track{background:var(--field)}
+.chosen input[type=range]::-moz-range-track{background:var(--field)}
+.chosen input[type=range]::-webkit-slider-thumb{border-color:#fff}
+.need.paper-need{padding-top:0}
+.bench .stage.hung{background:linear-gradient(145deg,#eaf4f6,#c6dfe6)}
+
 @media(max-width:860px){
+  #patterns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pick .intro{grid-template-columns:minmax(0,1fr)}
+  .chosen>div{grid-template-columns:minmax(0,1fr)}
+  .chosen .pane{height:min(92vw,46svh)}
   .hero .in{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hero .words{padding-top:22px;gap:14px}
   .hero .stage{height:min(100vw,460px)}
   .make>div,.shared>div,.need>div,.play>div{grid-template-columns:minmax(0,1fr)}
@@ -123,7 +152,7 @@ aside{display:grid;gap:30px}
   .bench .stage{height:38svh}.pager{padding:6px 12px}
   #steps li{padding-inline:54px 8px}#steps li::before{left:4px}
 }
-@media(max-width:420px){.top nav{gap:0 16px;font-size:15px}.top nav a:first-child{width:100%;min-height:36px}}
+@media(max-width:420px){.top nav{gap:0 10px;font-size:14px}.top nav a:first-child{width:100%;min-height:36px}}
 @media print{
   @page{margin:8mm}
   body.templates>:not(main),.templates .howto{display:none}
